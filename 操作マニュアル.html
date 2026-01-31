@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>操作マニュアル - 南アルプス地震可視化ツール</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Noto Sans JP', "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 210mm; /* A4 width */
+            margin: 0 auto;
+            padding: 20mm;
+            background-color: #fff;
+        }
+
+        h1 {
+            color: #1a73e8;
+            border-bottom: 2px solid #1a73e8;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #202124;
+            border-left: 5px solid #1a73e8;
+            padding-left: 10px;
+            margin-top: 40px;
+            background-color: #f8f9fa;
+            padding: 10px;
+        }
+
+        h3 {
+            color: #444;
+            margin-top: 25px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        ul, ol {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        code {
+            background-color: #f1f3f4;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: Consolas, Monaco, monospace;
+            color: #d63384;
+        }
+
+        pre {
+            background-color: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: Consolas, Monaco, monospace;
+        }
+
+        .img-placeholder {
+            width: 100%;
+            height: 200px;
+            background-color: #f0f0f0;
+            border: 2px dashed #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            margin: 20px 0;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        
+        /* 印刷設定 */
+        @media print {
+            body {
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            .img-placeholder {
+                border: 1px solid #ddd; /* 印刷時は少し薄く */
+            }
+            h2 {
+                page-break-before: auto;
+            }
+        }
+
+        .note {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div style="text-align: center; margin-bottom: 50px;">
+        <h1 style="border: none;">南アルプス地震可視化ツール<br>操作マニュアル</h1>
+        <p>作成日: 2025年12月26日</p>
+    </div>
+
+    <h2>1. はじめに</h2>
+    <p>本ツールは、地震観測データ（<code>.dat</code>ファイル）を読み込み、Google Earth Proで3次元表示するための可視化ファイル（<code>.kml</code>）を自動生成するプログラムです。</p>
+    <p>Mac（Apple Silicon搭載モデル含む）での利用を想定しています。</p>
+
+    <h2>2. 事前準備（Python環境の確認）</h2>
+    <p>本ツールの実行には <strong>Python（パイソン）</strong> というプログラム実行環境が必要です。<br>
+    もしもMacにPythonが入っていない場合、以下の手順でインストールを行ってください。</p>
+
+    <h3>手順1: Pythonの公式サイトへアクセス</h3>
+    <ol>
+        <li>Webブラウザで以下のURLにアクセスします。<br>
+            <a href="https://www.python.org/downloads/macos/">https://www.python.org/downloads/macos/</a>
+        </li>
+        <li><strong>「Latest Python 3 Release - Python 3.xx.x」</strong>（数字は時期により異なります）をクリックします。</li>
+    </ol>
+    <div style="text-align: center; margin: 20px 0;">
+        <img src="操作マニュアル画像/001.png" alt="Python公式サイト" style="width: 100%; max-width: 800px; border: 2px solid #ddd; border-radius: 8px;">
+    </div>
+
+    <h3>手順2: インストーラーのダウンロード</h3>
+    <ol>
+        <li>詳細ページが表示されたら、<strong>ページの一番下までスクロールします。</strong></li>
+        <li><strong>「Files」</strong>という表の中にダウンロードリンクがあります。</li>
+        <li><strong>「macOS 64-bit universal2 installer」</strong> をクリックしてダウンロードします。</li>
+    </ol>
+    <div style="text-align: center; margin: 20px 0;">
+        <img src="操作マニュアル画像/002.png" alt="Files一覧" style="width: 100%; max-width: 800px; border: 2px solid #ddd; border-radius: 8px;">
+    </div>
+
+    <h3>手順3: インストーラーの実行</h3>
+    <ol>
+        <li>ダウンロードした <code>.pkg</code> ファイルをダブルクリック・実行します。</li>
+        <li>「はじめに」画面が表示されたら<strong>「続ける」</strong>をクリックします。</li>
+    </ol>
+    <div style="text-align: center; margin: 20px 0;">
+        <img src="操作マニュアル画像/003.png" alt="インストーラー開始画面" style="width: 100%; max-width: 800px; border: 2px solid #ddd; border-radius: 8px;">
+    </div>
+
+    <h3>手順4: 大切な情報の確認</h3>
+    <ol>
+        <li>「大切な情報」画面が表示されます。そのまま<strong>「続ける」</strong>をクリックします。</li>
+    </ol>
+    <div style="text-align: center; margin: 20px 0;">
+        <img src="操作マニュアル画像/004.png" alt="大切な情報画面" style="width: 100%; max-width: 800px; border: 2px solid #ddd; border-radius: 8px;">
+    </div>
+
+    <h3>手順5: 使用許諾契約の同意</h3>
+    <ol>
+        <li>「使用許諾契約」画面が表示されます。<strong>「続ける」</strong>をクリックし、ポップアップで<strong>「同意する」</strong>を選びます。</li>
+    </ol>
+    <div style="text-align: center; margin: 20px 0;">
+        <img src="操作マニュアル画像/005.png" alt="使用許諾契約画面" style="width: 100%; max-width: 800px; border: 2px solid #ddd; border-radius: 8px;">
+    </div>
+
+    <h3>手順6: インストールの実行</h3>
+    <ol>
+        <li>インストールの容量などが表示されます。
+        <li>右下の<strong>「インストール」</strong>をクリックします。</li>
+    </ol>
+    <div style="text-align: center; margin: 20px 0;">
+        <img src="操作マニュアル画像/006.png" alt="インストールの種類確認" style="width: 100%; max-width: 800px; border: 2px solid #ddd; border-radius: 8px;">
+    </div>
+
+    <h3>手順7: パスワード入力と完了</h3>
+    <ol>
+        <li>Macのログインパスワードを求められたら入力し、「ソフトウェアをインストール」を押します。</li>
+        <li>インストールが始まります。最後に<strong>「インストールが完了しました」</strong>と表示されたら、<strong>「閉じる」</strong>を押して終了します。</li>
+    </ol>
+    <div style="text-align: center; margin: 20px 0;">
+        <img src="操作マニュアル画像/007.png" alt="パスワード入力または完了画面" style="width: 100%; max-width: 800px; border: 2px solid #ddd; border-radius: 8px;">
+    </div>
+
+    <h2>3. ツールの設置</h2>
+    <p>このフォルダ（<code>shizuoka-earthquake-kml-tool</code>）を、デスクトップなど分かりやすい場所に置いてください。</p>
+    <p><strong>フォルダの中身:</strong></p>
+
+    <ul>
+        <li><code>ダブルクリックで実行.app</code>: <strong>起動用アプリ</strong>（通常はこれをダブルクリックします）</li>
+        <li><code>run_update.command</code>: 実行スクリプト本体（アプリが内部で使用します）</li>
+        <li><code>generate_eq_kml.py</code>: 変換プログラム本体</li>
+        <li><code>Data/</code>: データ置き場（ここに新しい地震データを入れます）</li>
+        <li><code>shizuoka-earthquake-kml.kml</code>: 出力ファイル</li>
+        <li><code>操作マニュアル.html</code>: 操作説明書（このファイル）</li>
+        <li><code>操作マニュアル画像/</code>: マニュアル用画像フォルダ</li>
+        <li><code>仕様書.txt</code>: 技術仕様などの補足資料</li>
+    </ul>
+
+    <div class="note" style="border-color: #f44336; background-color: #ffebee; color: #d32f2f;">
+        <strong>【重要】ファイルの配置について</strong><br>
+        これらのファイルはセットで動作します。アプリだけをデスクトップに出したり、<code>Data</code> フォルダを別の場所に移動したりすると<strong>動かなくなります。</strong><br>
+        場所を変えたい場合は、必ず <strong>フォルダごと</strong> 移動してください。<br>
+        <br>
+        ※もしアプリだけを移動してしまった場合、起動時に「フォルダを選択してください」という画面が出ることがあります。その場合は指示に従って元のフォルダを選択してください。
+    </div>
+
+    <h2>4. 使い方</h2>
+
+    <h3>ステップ1: データの配置</h3>
+    <ol>
+        <li><code>Data</code>フォルダ内に、新しい地震データ（例: <code>xxxxx.dat</code>）を入れます。<br>
+        （現在あるファイルを新しいデータに差し替えても構いません）</li>
+    </ol>
+    
+    <div class="note">
+        <strong>※複数ファイルがある場合</strong><br>
+        <code>Data</code>フォルダ内に複数のファイルがあるときは、<strong>更新日時がもっとも新しいファイル</strong>が自動的に使われます。<br>
+        そのため、古いファイルを必ずしも削除する必要はありません。
+    </div>
+
+    <h3>ステップ2: ツールの実行</h3>
+    <p>
+        <strong>「ダブルクリックで実行.app」</strong>をダブルクリックします。<br>
+        ステップ1で配置したデータをもとに、<code>shizuoka-earthquake-kml.kml</code> が更新されます。
+    </p>
+
+    <div class="note">
+        <strong>※更新について</strong><br>
+        Dataフォルダ内のデータが変更されていない場合、ツールを実行してもKMLの中身は変わりません（ファイルの更新日時のみ変わります）。<br>
+        新しいデータを反映させたい時にこの操作を行ってください。
+    </div>
+    
+    <h4>初回起動時のセキュリティ許可</h4>
+    <p>Macのセキュリティ機能により、ダウンロードしたアプリは初回のみブロックされることがあります。<br>
+    ダブルクリックして<strong>「“ダブルクリックで実行.app”は開いていません」</strong>という警告（検証できませんでした、等のメッセージ）が表示された場合は、<strong>「完了」</strong>を押して一度閉じてから、以下の手順で許可を行ってください。</p>
+
+    <div style="text-align: center; margin: 20px 0;">
+        <img src="操作マニュアル画像/008.png" alt="セキュリティ警告画面" style="width: 100%; max-width: 300px; border: 1px solid #ddd; border-radius: 4px;">
+    </div>
+
+    <ol>
+        <li>画面左上のアップルメニュー  ＞ <strong>「システム設定...」</strong>（またはシステム環境設定）を開きます。</li>
+        <li>左側のメニューから <strong>「プライバシーとセキュリティ」</strong> を選びます。</li>
+        <li>画面を下にスクロールすると、<strong>セキュリティ</strong>の項目に<br>
+            「"ダブルクリックで実行.app" は...ブロックされました。」という表示があります。</li>
+        <li>その横にある <strong>「このまま開く」</strong>（または「許可」）ボタンを押します。</li>
+    </ol>
+    <div style="text-align: center; margin: 20px 0;">
+        <img src="操作マニュアル画像/009.png" alt="セキュリティ設定画面" style="width: 100%; max-width: 600px; border: 1px solid #ddd; border-radius: 4px;">
+    </div>
+
+    <ol start="5">
+        <li>パスワードを求められたら入力し、「設定を変更」等をクリックします。</li>
+        <li>
+            「“applet”が“Finder.app”を制御するアクセスを要求しています」という画面が表示されたら、<strong>「許可」</strong>をクリックします。<br>
+            <div style="text-align: center; margin: 10px 0;">
+                <img src="操作マニュアル画像/010.png" alt="Finder制御の許可画面" style="width: 100%; max-width: 300px; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+        </li>
+        <li>再度確認画面が出たら<strong>「開く」</strong>をクリックします。</li>
+    </ol>
+
+    <h4>フォルダ選択画面が出た場合</h4>
+    <p>もし以下のような画面が表示された場合は、アプリが本来の場所を見失っています（セキュリティ機能による隔離など）。</p>
+    <div style="text-align: center; margin: 20px 0;">
+        <img src="操作マニュアル画像/011.png" alt="フォルダ選択の案内画面" style="width: 100%; max-width: 600px; border: 1px solid #ddd; border-radius: 4px;">
+    </div>
+    <p>この画面が出たら <strong>「フォルダを選択」</strong> を押し、楠城先生が設置した <strong>「shizuoka-earthquake-kml-tool」フォルダ自体</strong> を選んでください。<br>
+    
+    <p>※選択後に再度「“applet”が“Finder.app”を制御する...」という画面が出た場合は、同様に<strong>「許可」</strong>を押してください。</p>
+    <div style="text-align: center; margin: 10px 0;">
+        <img src="操作マニュアル画像/010.png" alt="Finder制御の許可画面" style="width: 100%; max-width: 300px; border: 1px solid #ddd; border-radius: 4px;">
+    </div>
+    <p>これで正常に処理が開始されます。</p>
+
+    <h4>処理の完了</h4>
+    <p>黒い画面が一瞬開き、処理が実行されます。<br>
+    「何かキーを押すと終了します...」と出たらエンターキーを押して閉じてください。</p>
+    <div style="text-align: center; margin: 20px 0;">
+        <img src="操作マニュアル画像/012.png" alt="実行結果の黒い画面" style="width: 100%; max-width: 800px; border: 2px solid #ddd; border-radius: 8px;">
+    </div>
+
+    <h3>ステップ3: Google Earth で確認</h3>
+    <ol>
+        <li>同じフォルダにある <strong><code>shizuoka-earthquake-kml.kml</code></strong> をダブルクリックします。</li>
+        <li>Google Earth Pro が起動し、自動的に南アルプス周辺へズームします。</li>
+    </ol>
+    <div style="text-align: center; margin: 20px 0;">
+        <img src="操作マニュアル画像/013.png" alt="Google Earthでの表示結果" style="width: 100%; max-width: 800px; border: 2px solid #ddd; border-radius: 8px;">
+    </div>
+
+    <h2>5. FAQ</h2>
+    <p><strong>Q. データファイルの名前を変える必要はありますか？</strong><br>
+    A. いいえ、必要ありません。一番新しいファイルを自動で読み込みます。</p>
+
+    <p><strong>Q. エラーが出て実行できません。</strong><br>
+    A. Pythonがインストールされていない可能性があります。「2. 事前準備」を確認してください。</p>
+
+</body>
+</html>
